@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ingeniería Económica – Martínez Morato Simón Alejandro</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+:root{--ac:#4f46e5;--ac2:#eef2ff;--bd:#e5e7eb;--tx:#111827;--mu:#6b7280}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;background:#f8fafc;color:var(--tx)}
+header{background:#fff;border-bottom:1px solid var(--bd);padding:16px 20px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center}
+header h1{margin:0;font-size:clamp(18px,3vw,24px)}
+.who{font-size:13px;color:var(--mu);line-height:1.5;text-align:right}
+.who b{color:var(--tx)}
+@media(max-width:700px){.who{text-align:left}}
+nav{display:flex;gap:8px;padding:14px 20px;overflow-x:auto;background:#fff;border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:5}
+nav button{white-space:nowrap;background:#fff;color:var(--tx);border:1px solid var(--bd);padding:9px 16px;border-radius:999px;cursor:pointer;font-weight:600;font-size:14px}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{display:grid;grid-template-columns:360px 1fr;gap:20px;padding:20px;max-width:1300px;margin:auto}
+@media(max-width:900px){main{grid-template-columns:1fr;padding:12px}}
+.card{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.05);min-width:0}
+.card h2{margin:0 0 10px;font-size:18px}.card h3{margin:20px 0 8px;font-size:16px}
+label{display:block;margin:12px 0 4px;font-size:13px;font-weight:600;color:#374151}
+input,select,textarea{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #d1d5db;background:#fff;color:var(--tx);font-size:15px;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ac2);border-color:var(--ac)}
+input:disabled{background:#eef2ff;color:var(--ac);border:1px dashed var(--ac);font-weight:800;text-align:center;font-size:18px}
+.unk{background:var(--ac2);border:1px solid var(--ac);border-radius:10px;padding:10px;margin-bottom:6px}
+.unk label{margin-top:0;color:var(--ac)}
+.go{margin-top:18px;width:100%;background:var(--ac);color:#fff;border:0;padding:12px;border-radius:10px;cursor:pointer;font-weight:700;font-size:15px}
+.go:hover{background:#4338ca}
+.add{margin-top:10px;width:100%;background:#fff;color:var(--ac);border:1px dashed var(--ac);padding:9px;border-radius:10px;cursor:pointer;font-weight:700}
+.pj{border:1px solid var(--bd);border-radius:10px;padding:10px;margin-top:10px;background:#fafafa}
+.ph{display:flex;gap:6px;margin-bottom:6px}
+.x{width:36px;border:1px solid var(--bd);background:#fff;border-radius:8px;cursor:pointer;color:#dc2626;font-weight:700}
+.fr{display:grid;grid-template-columns:104px 1fr 36px;gap:6px;border:1px solid var(--bd);border-radius:10px;padding:8px;margin-top:8px;background:#fff}
+.fr .pr{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.fr input,.fr select{padding:8px 10px;font-size:14px}
+.txt{margin:12px 0 4px;font-weight:600;color:var(--ac)}
+.tex{background:#f9fafb;border:1px solid var(--bd);border-radius:8px;padding:6px 10px;margin:6px 0;overflow-x:auto}
+.res{background:var(--ac2);border:2px solid var(--ac);border-radius:10px;padding:8px 12px;margin:12px 0;overflow-x:auto}
+.note{font-size:14px;margin:8px 0;padding:8px 12px;border-radius:8px;background:#ecfdf5;color:#065f46;font-weight:600}
+.note.bad{background:#fef2f2;color:#991b1b}.note.mid{background:#fffbeb;color:#92400e}
+.err{color:#dc2626;margin-top:10px;font-size:14px}
+.dg .one{border:1px solid var(--bd);border-radius:10px;background:#fff;margin-bottom:10px;overflow-x:auto}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+th,td{border:1px solid var(--bd);padding:8px;text-align:right}th{background:#f3f4f6}td:first-child,th:first-child{text-align:left}
+tr.best td{background:#ecfdf5;font-weight:700}
+footer{text-align:center;color:var(--mu);font-size:12px;padding:16px}
+</style></head><body>
+<header><h1>Calculadora de Ingeniería Económica</h1>
+<div class="who"><b>Docente:</b> Sergio Manuel Silva García<br><b>Alumno:</b> Simón Alejandro Martínez Morato</div></header>
+<nav id="nav"></nav>
+<main>
+ <section class="card" style="align-self:start"><h2 id="mt"></h2><div id="form"></div><button class="go" onclick="calc()">Calcular</button><div id="err" class="err"></div></section>
+ <section class="card"><h2>Procedimiento</h2><div id="steps"></div>
+ <h3>Diagrama de flujo de efectivo</h3><div class="dg" id="diag"></div></section>
+</main>
+<footer>Ingeniería Económica · Docente: Sergio Manuel Silva García · Alumno: Simón Alejandro Martínez Morato</footer>
+<script>
+const r=String.raw;
+const nt=(x,d=4)=>Number(x).toLocaleString('en-US',{maximumFractionDigits:d}).replace(/,/g,'\\,');
+const f2=x=>Number(x).toLocaleString('es-MX',{maximumFractionDigits:2,minimumFractionDigits:2});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const T=s=>({k:'tex',s}),X=s=>({k:'txt',s}),R=s=>({k:'res',s}),H=s=>({k:'html',s}),NO=(s,cls)=>({k:'note',s,cls});
+const el=id=>document.getElementById(id);
+const qf=(i,n)=>Math.pow(1+i,n);
+const pa=(i,n)=>i===0?n:(qf(i,n)-1)/(i*qf(i,n));
+const fa=(i,n)=>i===0?n:(qf(i,n)-1)/i;
+const pg=(i,n)=>(1/i)*(pa(i,n)-n/qf(i,n));
+const ap=(i,n)=>i===0?1/n:i*qf(i,n)/(qf(i,n)-1);
+const af=(i,n)=>i===0?1/n:i/(qf(i,n)-1);
+const pf=(i,t)=>Math.pow(1+i,-t);
+const Pgeo=(A1,g,i,n)=>Math.abs(i-g)<1e-9?n*A1/(1+i):A1*(1-Math.pow((1+g)/(1+i),n))/(i-g);
+function root(fn,lo,hi,geom){const N=800;let p=null;
+ for(let k=0;k<=N;k++){const x=geom?lo*Math.pow(hi/lo,k/N):lo+(hi-lo)*k/N,y=fn(x);
+  if(!isFinite(y))continue;if(y===0)return x;
+  if(p&&p.y*y<0){let a=p.x,b=x,ya=p.y;for(let j=0;j<200;j++){const m=(a+b)/2,ym=fn(m);if(ya*ym<=0)b=m;else{a=m;ya=ym}}return(a+b)/2}
+  p={x,y}}
+ return null}
+const Z=(u,id,v,sym,d=4)=>u===id?sym:nt(v[id],d);
+function numBlock(S,eq,symTex,val,pct,chk){
+ S.push(X('Esta variable no se puede despejar algebraicamente; se resuelve numéricamente (bisección) sobre la ecuación:'),T(eq));
+ S.push(R(pct?r`${symTex}=${nt(val,6)}=${nt(val*100,4)}\,\%`:r`${symTex}=${nt(val,4)}`));
+ S.push(X('Comprobación'),T(chk))}
+function eqFlows(type,E,n,c){const o=[];if(type=='P')o.push({t:0,v:E,c,up:true});else if(type=='A')for(let t=1;t<=n;t++)o.push({t,v:E,c,up:true});else o.push({t:n,v:E,c,up:true});return o}
+const zero=v=>Math.abs(v)<0.005;
+function verdict(name,v){return zero(v)?NO(`${name} = 0: el proyecto es indiferente (rinde exactamente la TMAR).`,'mid'):v>0?NO(`${name} > 0: el proyecto es VIABLE (se acepta).`):NO(`${name} < 0: el proyecto NO es viable (se rechaza).`,'bad')}
+const pn=s=>parseFloat(String(s).trim().replace(',','.'));
+
+function rowHTML(sg){return `<div class="fr"><select class="rs"><option value="+"${sg=='+'?' selected':''}>＋ Ingreso</option><option value="-"${sg=='-'?' selected':''}>－ Egreso</option></select><input class="rm" type="text" inputmode="decimal" placeholder="Monto"><button type="button" class="x" onclick="rmRow(this)">✕</button><div class="pr"><input class="ra" type="text" inputmode="numeric" placeholder="Periodo"><input class="rb" type="text" inputmode="numeric" placeholder="Hasta (serie)"></div></div>`}
+function fbHTML(){return `<div class="fb">${rowHTML('-')}${rowHTML('+')}<button type="button" class="add" onclick="addRow(this)">+ Agregar flujo</button></div>`}
+function addRow(b){b.insertAdjacentHTML('beforebegin',rowHTML('+'));clr()}
+function rmRow(b){const fb=b.closest('.fb');if(fb.querySelectorAll('.fr').length<=1)return;b.closest('.fr').remove();clr()}
+function getRows(fb,who){const rows=[];
+ fb.querySelectorAll('.fr').forEach((d,k)=>{const sm=d.querySelector('.rm').value.trim(),sa=d.querySelector('.ra').value.trim(),sb=d.querySelector('.rb').value.trim();
+  if(!sm&&!sa&&!sb)return;const w=(who?who+': ':'')+'flujo '+(k+1)+': ';
+  const m=pn(sm),a=pn(sa),b=sb===''?a:pn(sb);
+  if(isNaN(m)||m<0)throw new Error(w+'captura un monto (sin signo; el signo se elige en el selector)');
+  if(isNaN(a)||a<0||a%1)throw new Error(w+'captura el periodo (entero ≥ 0)');
+  if(isNaN(b)||b%1||b<a)throw new Error(w+'"Hasta" debe ser un entero ≥ periodo');
+  rows.push({s:d.querySelector('.rs').value=='-'?-1:1,m,a,b})});
+ if(!rows.length)throw new Error((who?who+': ':'')+'agrega al menos un flujo');return rows}
+function simpleHTML(){const f=(c,l)=>`<label>${l}</label><input class="${c}" type="text" inputmode="decimal">`;
+ return f('s-inv','Inversión inicial')+f('s-ing','Ingreso anual')+f('s-gas','Gasto anual')+f('s-res','Valor de rescate')+f('s-n','n – Periodos (años de vida)')}
+function simpleRows(root,who){const w=who?who+': ':'',q=c=>root.querySelector('.'+c).value.trim();
+ const inv=pn(q('s-inv')),ing=pn(q('s-ing')),n=pn(q('s-n')),gas=q('s-gas')===''?0:pn(q('s-gas')),res=q('s-res')===''?0:pn(q('s-res'));
+ if(isNaN(inv)||inv<0)throw new Error(w+'captura la inversión inicial');
+ if(isNaN(ing)||ing<0)throw new Error(w+'captura el ingreso anual');
+ if(isNaN(gas)||gas<0)throw new Error(w+'gasto anual inválido');
+ if(isNaN(res)||res<0)throw new Error(w+'valor de rescate inválido');
+ if(isNaN(n)||n<1||n%1)throw new Error(w+'captura n (entero ≥ 1)');
+ const rows=[];if(inv>0)rows.push({s:-1,m:inv,a:0,b:0});if(ing>0)rows.push({s:1,m:ing,a:1,b:n});if(gas>0)rows.push({s:-1,m:gas,a:1,b:n});if(res>0)rows.push({s:1,m:res,a:n,b:n});
+ if(!rows.length)throw new Error(w+'captura al menos un monto');return{rows,n}}
+function normRows(rows){const o=[];rows.forEach(w=>{if(w.a==w.b)o.push({...w,kind:'s',t:w.a});else if(w.a==0){o.push({...w,kind:'s',t:0,b:0});if(w.b==1)o.push({...w,kind:'s',t:1,a:1});else o.push({...w,kind:'a',a:1})}else o.push({...w,kind:'a'})});return o}
+function analyzeRows(rows,i,nFix){const nr=normRows(rows),n=nFix||Math.max(...nr.map(w=>w.kind=='s'?w.t:w.b));
+ if(n<1)throw new Error('El proyecto necesita al menos un flujo después del periodo 0');
+ const F=Array(n+1).fill(0);let V=0,A=0;const iv=[],ia=[];
+ nr.forEach(w=>{const sm=w.s*w.m;
+  if(w.kind=='s'){const t=w.t;F[t]+=sm;const f1=pf(i,t),v=sm*f1;V+=v;
+   iv.push({tex:r`${nt(sm)}\,(P/F,i,${t})=${nt(sm)}\times${nt(f1,6)}=${nt(v,2)}`,v});
+   let a,tx;
+   if(t==0){const f=ap(i,n);a=sm*f;tx=r`${nt(sm)}\,(A/P,i,${n})=${nt(sm)}\times${nt(f,6)}=${nt(a,2)}`}
+   else if(t==n){const f=af(i,n);a=sm*f;tx=r`${nt(sm)}\,(A/F,i,${n})=${nt(sm)}\times${nt(f,6)}=${nt(a,2)}`}
+   else{const f=ap(i,n);a=sm*f1*f;tx=r`${nt(sm)}\,(P/F,i,${t})(A/P,i,${n})=${nt(sm)}\times${nt(f1,6)}\times${nt(f,6)}=${nt(a,2)}`}
+   A+=a;ia.push({tex:tx,v:a})}
+  else{const len=w.b-w.a+1;for(let t=w.a;t<=w.b;t++)F[t]+=sm;
+   const fp=pa(i,len),fd=pf(i,w.a-1),v=sm*fp*fd;V+=v;
+   iv.push({tex:w.a==1?r`${nt(sm)}\,(P/A,i,${len})=${nt(sm)}\times${nt(fp,6)}=${nt(v,2)}`:r`${nt(sm)}\,(P/A,i,${len})(P/F,i,${w.a-1})=${nt(sm)}\times${nt(fp,6)}\times${nt(fd,6)}=${nt(v,2)}`,v});
+   let a,tx;
+   if(w.a==1&&w.b==n){a=sm;tx=r`${nt(sm)}\;\text{(ya es una serie anual en los periodos 1 a }${n}\text{)}`}
+   else{const f=ap(i,n);a=v*f;tx=r`${nt(sm)}\,(P/A,i,${len})(P/F,i,${w.a-1})(A/P,i,${n})=${nt(v,2)}\times${nt(f,6)}=${nt(a,2)}`}
+   A+=a;ia.push({tex:tx,v:a})}});
+ return{n,F,V,A,iv,ia}}
+const FACT=r`(P/F)=(1+i)^{-t}\quad(P/A)=\frac{(1+i)^{n}-1}{i(1+i)^{n}}\quad(A/P)=\frac{i(1+i)^{n}}{(1+i)^{n}-1}\quad(A/F)=\frac{i}{(1+i)^{n}-1}`;
+function methodSteps(S,an,m){
+ if(m=='VPN'){S.push(X('Fórmula'),T(r`VPN=\sum F_t\,(P/F,i,t)\;+\;\sum A\,(P/A,i,n)(P/F,i,k)`),T(FACT),X('Valor presente de cada flujo'));
+  an.iv.forEach(x=>S.push(T(x.tex)));S.push(X('Suma'),T(an.iv.map(x=>nt(x.v,2)).join('+').replace(/\+-/g,'-')),R(r`VPN=${nt(an.V,2)}`))}
+ else{S.push(X('Fórmula'),T(r`VAE=-P\,(A/P,i,n)+A+S\,(A/F,i,n)`),X('Cada flujo se convierte a su valor anual equivalente con el factor que le corresponde'),T(FACT),X('Valor anual equivalente de cada flujo'));
+  an.ia.forEach(x=>S.push(T(x.tex)));S.push(X('Suma'),T(an.ia.map(x=>nt(x.v,2)).join('+').replace(/\+-/g,'-')),R(r`VAE=${nt(an.A,2)}`))}}
+
+const M={
+fue:{name:'FUE – Pago único',unk:[['P','P (valor presente)'],['F','F (valor futuro)'],['i','i (tasa de interés)'],['n','n (periodos)']],
+ vars:[{id:'P',label:'P – Valor presente'},{id:'F',label:'F – Valor futuro'},{id:'i',label:'i – Tasa (% por periodo)'},{id:'n',label:'n – Periodos'}],
+ solve(u,v){const S=[];let{P,F,i,n}=v;if(u!='i')i=v.i/100;
+  S.push(X('Fórmula base'),T(r`F=P\,(1+i)^{n}`));
+  S.push(X('Se sustituyen los datos conocidos'),T(r`${Z(u,'F',v,'F',2)}=${Z(u,'P',v,'P',2)}\,(1+${u=='i'?'i':nt(i,6)})^{${Z(u,'n',v,'n')}}`));
+  if(u=='F'){F=P*qf(i,n);S.push(X('Resultado'),T(r`F=${nt(P)}\,(1+${nt(i,6)})^{${nt(n)}}`),R(r`F=${nt(F,2)}`))}
+  if(u=='P'){P=F/qf(i,n);S.push(X('Despeje'),T(r`P=\frac{F}{(1+i)^{n}}=F\,(1+i)^{-n}`),T(r`P=\frac{${nt(F)}}{(1+${nt(i,6)})^{${nt(n)}}}`),R(r`P=${nt(P,2)}`))}
+  if(u=='i'){i=Math.pow(F/P,1/n)-1;S.push(X('Despeje: se pasa P dividiendo y se saca raíz n'),T(r`\frac{F}{P}=(1+i)^{n}\;\Rightarrow\; i=\left(\frac{F}{P}\right)^{1/n}-1`),T(r`i=\left(\frac{${nt(F)}}{${nt(P)}}\right)^{1/${nt(n)}}-1`),R(r`i=${nt(i,6)}=${nt(i*100,4)}\,\%`))}
+  if(u=='n'){n=Math.log(F/P)/Math.log(1+i);S.push(X('Despeje: se aplica logaritmo natural'),T(r`\frac{F}{P}=(1+i)^{n}\;\Rightarrow\; n=\frac{\ln(F/P)}{\ln(1+i)}`),T(r`n=\frac{\ln\left(${nt(F)}/${nt(P)}\right)}{\ln(1+${nt(i,6)})}`),R(r`n=${nt(n,4)}`))}
+  return{S,vals:{P,F,i,n}}},
+ diag(u,x){const n=Math.max(1,Math.round(x.n));return[{n,fl:[{t:0,v:x.P,c:u=='P'?'u':'d',up:false},{t:n,v:x.F,c:u=='F'?'u':'d',up:true}]}]}},
+sufe:{name:'SUFE – Serie uniforme',unk:[['V','F o P (valor equivalente)'],['A','A (pago uniforme)'],['i','i (tasa)'],['n','n (periodos)']],
+ sels:[{id:'rel',label:'Relación',opts:[['FA','F ↔ A (valor futuro)'],['PA','P ↔ A (valor presente)']]}],
+ vars:[{id:'V',label:'F o P – Valor equivalente'},{id:'A',label:'A – Pago uniforme'},{id:'i',label:'i – Tasa (% por periodo)'},{id:'n',label:'n – Periodos'}],
+ solve(u,v){const S=[],rel=el('rel').value,W=rel=='FA'?'F':'P';let{V,A,i,n}=v;if(u!='i')i=v.i/100;
+  const fac=(i,n)=>rel=='FA'?fa(i,n):pa(i,n);
+  const ft=rel=='FA'?r`\frac{(1+i)^{n}-1}{i}`:r`\frac{(1+i)^{n}-1}{i\,(1+i)^{n}}`;
+  const fs=(ii,nn)=>rel=='FA'?r`\frac{(1+${ii})^{${nn}}-1}{${ii}}`:r`\frac{(1+${ii})^{${nn}}-1}{${ii}\,(1+${ii})^{${nn}}}`;
+  S.push(X('Fórmula base'),T(`${W}=A\\left[${ft}\\right]`));
+  S.push(X('Se sustituyen los datos conocidos'),T(`${Z(u,'V',v,W,2)}=${Z(u,'A',v,'A',2)}\\left[${fs(u=='i'?'i':nt(i,6),Z(u,'n',v,'n'))}\\right]`));
+  if(u=='V'){const f=fac(i,n);V=A*f;S.push(X('Factor'),T(`(${W}/A)=${fs(nt(i,6),nt(n))}=${nt(f,6)}`),X('Resultado'),R(`${W}=${nt(A)}\\times${nt(f,6)}=${nt(V,2)}`))}
+  if(u=='A'){const f=fac(i,n);A=V/f;S.push(X('Despeje'),T(`A=\\frac{${W}}{${ft}}`),T(`\\text{factor}=${nt(f,6)}`),T(`A=\\frac{${nt(V)}}{${nt(f,6)}}`),R(`A=${nt(A,2)}`))}
+  if(u=='n'){let arg;
+   if(rel=='FA'){arg=1+V*i/A;S.push(X('Despeje'),T(r`(1+i)^{n}=1+\frac{F\,i}{A}\;\Rightarrow\; n=\frac{\ln\left(1+\frac{F\,i}{A}\right)}{\ln(1+i)}`),T(r`n=\frac{\ln\left(1+\frac{${nt(V)}\times${nt(i,6)}}{${nt(A)}}\right)}{\ln(1+${nt(i,6)})}`));n=Math.log(arg)/Math.log(1+i)}
+   else{arg=1-V*i/A;if(arg<=0)throw new Error('Sin solución: P·i/A debe ser menor que 1');S.push(X('Despeje'),T(r`(1+i)^{-n}=1-\frac{P\,i}{A}\;\Rightarrow\; n=-\frac{\ln\left(1-\frac{P\,i}{A}\right)}{\ln(1+i)}`),T(r`n=-\frac{\ln\left(1-\frac{${nt(V)}\times${nt(i,6)}}{${nt(A)}}\right)}{\ln(1+${nt(i,6)})}`));n=-Math.log(arg)/Math.log(1+i)}
+   S.push(R(r`n=${nt(n,4)}`))}
+  if(u=='i'){i=root(x=>A*fac(x,n)-V,1e-7,10,true);if(i===null)throw new Error('No se encontró i con esos datos');
+   numBlock(S,`${nt(V)}=${nt(A)}\\left[${fs('i',nt(n))}\\right]`,'i',i,1,`${nt(V,2)}\\;\\approx\\;${nt(A*fac(i,n),2)}`)}
+  return{S,vals:{V,A,i,n,W}}},
+ diag(u,x){const n=Math.max(1,Math.round(x.n)),fl=[];
+  for(let t=1;t<=n;t++)fl.push({t,v:x.A,c:u=='A'?'u':'d',up:false});fl.push({t:x.W=='F'?n:0,v:x.V,c:u=='V'?'u':'d',up:true});return[{n,fl}]}},
+fega:{name:'FEGA – Gradiente aritmético',unk:[['E','Valor equivalente (P, A o F)'],['A1','A₁ (flujo base)'],['G','G (gradiente)'],['i','i (tasa)'],['n','n (periodos)']],
+ sels:[{id:'ty',label:'El valor equivalente es',opts:[['P','P – Presente'],['A','A – Serie uniforme'],['F','F – Futuro']]}],
+ vars:[{id:'E',label:'Valor equivalente (P, A o F)'},{id:'A1',label:'A₁ – Flujo base (periodo 1)'},{id:'G',label:'G – Gradiente'},{id:'i',label:'i – Tasa (% por periodo)'},{id:'n',label:'n – Periodos'}],
+ solve(u,v){return gradSolve('fega',u,v)},
+ diag(u,x){return gradDiag(u,x,t=>x.A1+(t-1)*x.G)}},
+fegg:{name:'FEGG – Gradiente geométrico',unk:[['E','Valor equivalente (P, A o F)'],['A1','A₁ (flujo del periodo 1)'],['g','g (crecimiento)'],['i','i (tasa)'],['n','n (periodos)']],
+ sels:[{id:'ty',label:'El valor equivalente es',opts:[['P','P – Presente'],['A','A – Serie uniforme'],['F','F – Futuro']]}],
+ vars:[{id:'E',label:'Valor equivalente (P, A o F)'},{id:'A1',label:'A₁ – Flujo del periodo 1'},{id:'g',label:'g – Crecimiento (% por periodo)'},{id:'i',label:'i – Tasa (% por periodo)'},{id:'n',label:'n – Periodos'}],
+ solve(u,v){return gradSolve('fegg',u,v)},
+ diag(u,x){return gradDiag(u,x,t=>x.A1*Math.pow(1+x.g,t-1))}},
+vpn:{name:'VPN',fb:true,vars:[{id:'i',label:'i – TMAR (% por periodo)'}],
+ solve(u,v){const S=[],i=v.i/100,an=analyzeRows(getRows(document.querySelector('.fb')),i);
+  methodSteps(S,an,'VPN');S.push(X('Comparación con cero'),verdict('VPN',an.V));
+  return{S,vals:{fl:an.F,n:an.n}}},
+ diag(u,x){return[{n:x.n,fl:x.fl.map((v,t)=>({t,v,c:'s',up:v>=0})).filter(a=>a.v!==0)}]}},
+vae:{name:'VAE',simple:true,vars:[{id:'i',label:'i – TMAR (% por periodo)'}],
+ solve(u,v){const S=[],i=v.i/100,sr=simpleRows(el('form'),''),an=analyzeRows(sr.rows,i,sr.n);
+  S.push(X('Fórmula'),T(r`VAE=-P\,(A/P,i,n)+(I-G)+S\,(A/F,i,n)`),T(r`(A/P)=\frac{i(1+i)^{n}}{(1+i)^{n}-1}\qquad(A/F)=\frac{i}{(1+i)^{n}-1}`),X('Valor anual equivalente de cada concepto'));
+  an.ia.forEach(x=>S.push(T(x.tex)));
+  S.push(X('Suma'),T(an.ia.map(x=>nt(x.v,2)).join('+').replace(/\+-/g,'-')),R(r`VAE=${nt(an.A,2)}`),X('Comparación con cero'),verdict('VAE',an.A));
+  return{S,vals:{fl:an.F,n:an.n}}},
+ diag(u,x){return[{n:x.n,fl:x.fl.map((v,t)=>({t,v,c:'s',up:v>=0})).filter(a=>a.v!==0)}]}},
+cmp:{name:'Comparar proyectos',custom:true}
+};
+function conv(P,ty,i,n){return ty=='P'?P:ty=='A'?P*i*qf(i,n)/(qf(i,n)-1):P*qf(i,n)}
+function toP(E,ty,i,n){return ty=='P'?E:ty=='A'?E*pa(i,n):E/qf(i,n)}
+function gradSolve(mod,u,v){const S=[],ty=el('ty').value,geo=mod=='fegg';let{E,A1,n}=v,G=v.G,g=v.g,i=v.i;
+ const Pm=(A1,G,g,i,n)=>geo?Pgeo(A1,g,i,n):A1*pa(i,n)+G*pg(i,n);
+ const Eof=(A1,G,g,i,n)=>conv(Pm(A1,G,g,i,n),ty,i,n);
+ if(u!='i')i=v.i/100;if(geo&&u!='g')g=v.g/100;
+ S.push(X('Flujo en el periodo t'),T(geo?r`F_t=A_1\,(1+g)^{t-1}`:r`F_t=A_1+(t-1)\,G`));
+ S.push(X('Fórmula base (valor presente de la serie)'),T(geo?r`P=A_1\left[\frac{1-\left(\frac{1+g}{1+i}\right)^{n}}{i-g}\right]`:r`P=A_1\,(P/A,i,n)+G\,(P/G,i,n)`));
+ if(!geo)S.push(T(r`(P/A)=\frac{(1+i)^{n}-1}{i(1+i)^{n}}\qquad(P/G)=\frac{1}{i}\left[\frac{(1+i)^{n}-1}{i(1+i)^{n}}-\frac{n}{(1+i)^{n}}\right]`));
+ if(ty!='P')S.push(X('Conversión al tipo de valor equivalente'),T(ty=='A'?r`A=P\,(A/P,i,n)=P\left[\frac{i(1+i)^{n}}{(1+i)^{n}-1}\right]`:r`F=P\,(1+i)^{n}`));
+ if(u=='E'){const P=Pm(A1,G,g,i,n);E=conv(P,ty,i,n);
+  if(geo){const rr=Math.pow((1+g)/(1+i),n);S.push(X('Se sustituyen los datos'),T(r`P=${nt(A1)}\left[\frac{1-\left(\frac{1+${nt(g,6)}}{1+${nt(i,6)}}\right)^{${nt(n)}}}{${nt(i,6)}-${nt(g,6)}}\right]=${nt(A1)}\left[\frac{1-${nt(rr,6)}}{${nt(i-g,6)}}\right]`))}
+  else S.push(X('Factores'),T(r`(P/A)=${nt(pa(i,n),6)}\qquad(P/G)=${nt(pg(i,n),6)}`),X('Se sustituyen los datos'),T(r`P=${nt(A1)}\times${nt(pa(i,n),6)}+${nt(G)}\times${nt(pg(i,n),6)}`));
+  S.push(R(r`P=${nt(P,2)}`));
+  if(ty=='A')S.push(T(r`A=${nt(P,2)}\times${nt(i*qf(i,n)/(qf(i,n)-1),6)}`),R(r`A=${nt(E,2)}`));
+  if(ty=='F')S.push(T(r`F=${nt(P,2)}\times${nt(qf(i,n),6)}`),R(r`F=${nt(E,2)}`));}
+ else if(u=='A1'||u=='G'){const Pt=toP(E,ty,i,n);
+  if(ty!='P')S.push(X('Se lleva el valor equivalente a P'),T(ty=='A'?r`P=${nt(E)}\times${nt(pa(i,n),6)}=${nt(Pt,2)}`:r`P=${nt(E)}\,(1+${nt(i,6)})^{-${nt(n)}}=${nt(Pt,2)}`));
+  if(geo){const f=Pgeo(1,g,i,n);A1=Pt/f;S.push(X('Despeje: P es lineal en A₁'),T(r`A_1=\frac{P}{\left[\frac{1-\left(\frac{1+g}{1+i}\right)^{n}}{i-g}\right]}=\frac{${nt(Pt,2)}}{${nt(f,6)}}`),R(r`A_1=${nt(A1,2)}`))}
+  else if(u=='A1'){A1=(Pt-G*pg(i,n))/pa(i,n);S.push(X('Despeje'),T(r`A_1=\frac{P-G\,(P/G)}{(P/A)}`),T(r`A_1=\frac{${nt(Pt,2)}-${nt(G)}\times${nt(pg(i,n),6)}}{${nt(pa(i,n),6)}}`),R(r`A_1=${nt(A1,2)}`))}
+  else{G=(Pt-A1*pa(i,n))/pg(i,n);S.push(X('Despeje'),T(r`G=\frac{P-A_1\,(P/A)}{(P/G)}`),T(r`G=\frac{${nt(Pt,2)}-${nt(A1)}\times${nt(pa(i,n),6)}}{${nt(pg(i,n),6)}}`),R(r`G=${nt(G,2)}`))}}
+ else{
+  const gs=u=='g'?'g':nt(g,6),is=u=='i'?'i':nt(i,6),ns=u=='n'?'n':nt(n);
+  const sub=geo?r`\left[\frac{1-\left(\frac{1+${gs}}{1+${is}}\right)^{${ns}}}{${is}-${gs}}\right]`:r`\left[${nt(A1)}\,(P/A)+${nt(G)}\,(P/G)\right]`;
+  const body=geo?nt(A1)+sub:sub;
+  const eq=`${nt(E)}=${ty=='P'?body:ty=='A'?`[${body}]\\,(A/P)`:`[${body}]\\,(1+i)^{n}`}`;
+  let val;
+  if(u=='i'){val=root(x=>Eof(A1,G,g,x,n)-E,1e-7,10,true);if(val===null)throw new Error('No se encontró i con esos datos');i=val}
+  if(u=='n'){val=root(x=>Eof(A1,G,g,i,x)-E,0.01,2000,true);if(val===null)throw new Error('No se encontró n con esos datos');n=val}
+  if(u=='g'){val=root(x=>Eof(A1,G,x,i,n)-E,-0.9,3,false);if(val===null)throw new Error('No se encontró g con esos datos');g=val}
+  numBlock(S,eq,u,val,(u=='i'||u=='g'),r`${ty}=${nt(E,2)}\;\approx\;${nt(Eof(A1,G,g,i,n),2)}`)}
+ return{S,vals:{E,A1,G,g,i,n,ty}}}
+function gradDiag(u,x,fn){const n=Math.max(1,Math.round(x.n)),fl=[],fu=(u=='A1'||u=='G');
+ for(let t=1;t<=n;t++)fl.push({t,v:fn(t),c:fu?'u':'d',up:false});
+ eqFlows(x.ty,x.E,n,u=='E'?'u':'d').forEach(a=>fl.push(a));return[{n,fl}]}
+
+let cur='fue',pc=0;
+function clr(){el('steps').innerHTML='';el('diag').innerHTML='';el('err').textContent=''}
+function projHTML(){pc++;return `<div class="pj"><div class="ph"><input class="pn" type="text" placeholder="Nombre (Proyecto ${pc})"><button type="button" class="x" onclick="rmProj(this)" title="Quitar proyecto">✕</button></div><select class="pm" onchange="togMode(this)"><option value="s">Captura simple (inversión, ingreso, gasto, rescate)</option><option value="f">Flujos libres</option></select><div class="sm">${simpleHTML()}</div><div class="fm" style="display:none">${fbHTML()}</div></div>`}
+function togMode(s){const p=s.closest('.pj');p.querySelector('.sm').style.display=s.value=='s'?'':'none';p.querySelector('.fm').style.display=s.value=='f'?'':'none';clr()}
+function addProj(){el('projs').insertAdjacentHTML('beforeend',projHTML());clr()}
+function rmProj(b){if(document.querySelectorAll('.pj').length<=2){el('err').textContent='Se necesitan al menos 2 proyectos para comparar.';return}b.closest('.pj').remove();clr()}
+function show(k){cur=k;const m=M[k];el('mt').textContent=m.name;let h='';
+ if(m.custom){pc=0;el('form').innerHTML=`<div class="unk"><label>Método de comparación</label><select id="cm" onchange="clr()"><option value="VPN">VPN (mismo horizonte de tiempo)</option><option value="VAE">VAE (vidas distintas)</option></select></div><label>i – TMAR (% por periodo)</label><input id="ci" type="text" inputmode="decimal"><div id="projs">${projHTML()}${projHTML()}</div><button type="button" class="add" onclick="addProj()">+ Agregar proyecto</button>`}
+ else{
+ if(m.unk)h+=`<div class="unk"><label>Incógnita (variable a calcular)</label><select id="u" onchange="applyOff();clr()">${m.unk.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select></div>`;
+ (m.sels||[]).forEach(s=>h+=`<label>${s.label}</label><select id="${s.id}" onchange="clr()">${s.opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select>`);
+ if(m.fb)h+=`<label>Flujos de efectivo</label>${fbHTML()}`;
+ if(m.simple)h+=simpleHTML();
+ m.vars.forEach(f=>h+=`<label>${f.label}</label><input id="${f.id}" type="text" inputmode="decimal">`);
+ el('form').innerHTML=h;applyOff()}
+ clr();[...el('nav').children].forEach(b=>b.classList.toggle('on',b.dataset.k==k))}
+function applyOff(){const m=M[cur];if(!m.unk)return;const u=el('u').value;
+ m.vars.forEach(f=>{const e=el(f.id);
+  if(f.id===u){if(e.value!=='?')e.dataset.prev=e.value;e.value='?';e.disabled=true}
+  else{if(e.value==='?')e.value=e.dataset.prev||'';e.disabled=false}})}
+Object.keys(M).forEach(k=>{const b=document.createElement('button');b.textContent=M[k].name.split(' – ')[0];b.dataset.k=k;b.onclick=()=>show(k);el('nav').appendChild(b)});
+function tex(d,s){try{katex.render(s,d,{displayMode:true,throwOnError:false})}catch(e){d.textContent=s}}
+function renderSteps(S){const box=el('steps');box.innerHTML='';
+ S.forEach(s=>{const d=document.createElement('div');
+  if(s.k=='txt'){d.className='txt';d.textContent=s.s}
+  else if(s.k=='html'){d.innerHTML=s.s}
+  else if(s.k=='note'){d.className='note'+(s.cls?' '+s.cls:'');d.textContent=s.s}
+  else{d.className=s.k=='res'?'res':'tex';if(window.katex)tex(d,s.s);else d.textContent=s.s}
+  box.appendChild(d)})}
+function calcCmp(){const i=pn(el('ci').value);if(isNaN(i))throw new Error('Falta capturar la TMAR (i)');
+ const method=el('cm').value,ii=i/100,P=[],S=[];
+ document.querySelectorAll('.pj').forEach((d,k)=>{const nm=d.querySelector('.pn').value.trim()||('Proyecto '+(k+1));
+  let an;if(d.querySelector('.pm').value=='s'){const sr=simpleRows(d.querySelector('.sm'),nm);an=analyzeRows(sr.rows,ii,sr.n)}
+  else an=analyzeRows(getRows(d.querySelector('.fm .fb'),nm),ii);
+  P.push({nm,an})});
+ S.push(X('Factores utilizados'),T(FACT));
+ P.forEach(p=>{S.push(X(p.nm+' — '+method));methodSteps(S,p.an,method)});
+ const key=method=='VPN'?'V':'A',nset=new Set(P.map(q=>q.an.n));
+ const viable=P.filter(p=>p.an[key]>0&&!zero(p.an[key]));
+ const best=viable.length?viable.reduce((a,b)=>b.an[key]>a.an[key]?b:a):null;
+ let tb=`<div class="tw"><table><tr><th>Proyecto</th><th>n</th><th>VPN</th><th>VAE</th><th>${method} vs 0</th><th>Decisión</th></tr>`;
+ P.forEach(p=>{const v=p.an[key],cs=zero(v)?'= 0':v>0?'> 0':'< 0',dec=zero(v)?'Indiferente':v>0?'Viable':'No viable';
+  tb+=`<tr class="${p===best?'best':''}"><td>${esc(p.nm)}${p===best?' ★':''}</td><td>${p.an.n}</td><td>${f2(p.an.V)}</td><td>${f2(p.an.A)}</td><td>${cs}</td><td>${dec}</td></tr>`});
+ tb+='</table></div>';
+ S.push(X('Comparación de proyectos por '+method),H(tb));
+ if(method=='VPN'&&nset.size>1)S.push(NO('Los proyectos tienen duraciones distintas: para compararlos de forma justa usa el método VAE.','mid'));
+ if(best)S.push(NO(`Mejor alternativa: ${best.nm} (${method} = ${f2(best.an[key])}). Es el proyecto viable con mayor ${method}.`));
+ else S.push(NO(`Ningún proyecto es viable: todos tienen ${method} ≤ 0.`,'bad'));
+ renderSteps(S);
+ el('diag').innerHTML=P.map(p=>`<div class="one">${svg(p.an.F.map((v,t)=>({t,v,c:'s',up:v>=0})).filter(a=>a.v!==0),p.an.n,p.nm)}</div>`).join('')}
+function calc(){clr();const e=el('err');
+ try{const m=M[cur];
+  if(m.custom){calcCmp();return}
+  const u=m.unk?el('u').value:null,v={};
+  m.vars.forEach(f=>{const x=el(f.id);if(x.disabled)return;const n=pn(x.value);if(isNaN(n))throw new Error('Falta capturar: '+f.label);v[f.id]=n});
+  const o=m.solve(u,v);renderSteps(o.S);
+  el('diag').innerHTML=m.diag(u,o.vals).filter(d=>d.n<=60).map(d=>`<div class="one">${svg(d.fl,d.n)}</div>`).join('')}catch(x){e.textContent=x.message}}
+function svg(fl,n,title){const W=Math.max(560,n*64+120),H=300,y0=160,x=t=>60+t*((W-120)/Math.max(n,1));
+ const by={};fl.forEach(a=>{const key=a.t+a.c+a.up;(by[key]=by[key]||{...a,v:0}).v+=a.v});const arr=Object.values(by),mx=Math.max(...arr.map(a=>Math.abs(a.v)),1e-9);
+ let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="display:block" xmlns="http://www.w3.org/2000/svg" font-family="Arial">`;
+ if(title)s+=`<text x="16" y="20" font-size="14" font-weight="700" fill="#111">${esc(title)}</text>`;
+ for(let t=0;t<=n;t++)s+=`<line x1="${x(t)}" y1="30" x2="${x(t)}" y2="${H-30}" stroke="#f1f5f9"/><line x1="${x(t)}" y1="${y0-5}" x2="${x(t)}" y2="${y0+5}" stroke="#111"/><text x="${x(t)}" y="${H-12}" text-anchor="middle" font-size="12" fill="#374151">${t}</text>`;
+ s+=`<line x1="30" y1="${y0}" x2="${W-20}" y2="${y0}" stroke="#111" stroke-width="2"/>`;
+ arr.forEach(a=>{const L=28+72*Math.abs(a.v)/mx,up=a.up,col=a.c=='u'?'#f59e0b':a.c=='d'?'#2563eb':(a.v>=0?'#16a34a':'#dc2626'),yE=up?y0-L:y0+L,ah=up?yE+9:yE-9,ty=up?yE-7:yE+16;
+  s+=`<line x1="${x(a.t)}" y1="${y0}" x2="${x(a.t)}" y2="${yE}" stroke="${col}" stroke-width="3"/><polygon points="${x(a.t)},${yE} ${x(a.t)-6},${ah} ${x(a.t)+6},${ah}" fill="${col}"/><text x="${x(a.t)}" y="${ty}" text-anchor="middle" font-size="11" font-weight="700" fill="${col}">${f2(Math.abs(a.v))}</text>`});
+ return s+'</svg>'}
+show('fue');
+</script></body></html>
